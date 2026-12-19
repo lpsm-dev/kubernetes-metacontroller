@@ -20,6 +20,12 @@ Imagine the Pod disappears while the Service survives. The webhook reports **zer
 | Port | Use it for both the Service and its target | The container must already listen there |
 | Missing resource settings | Supply CPU and memory defaults | Tune them against actual usage |
 
+## Verify the next sync
+
+The [regression test](tests/test_sync.py) feeds the returned Pod back into the next observation. The reported Pod count changes from zero to one. The desired children stay identical. If that assertion fails, inspect the inputs used to build the children before changing the status calculation.
+
+For a change to the webhook, see the [local development guide](CONTRIBUTING.md).
+
 ## Where this abstraction stops
 
 A single Pod keeps the reconciliation loop easy to inspect. It leaves rollout strategy and replica management outside the example. For a service with availability targets, consider returning a Deployment and tracking ready replicas. Counting observed objects alone cannot tell you whether requests succeed.
