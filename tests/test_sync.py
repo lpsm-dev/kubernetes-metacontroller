@@ -12,6 +12,7 @@ class ReconciliationTest(unittest.TestCase):
         self.assertEqual(result["status"], {"pods": 0, "services": 1})
         pod, service = result["children"]
         self.assertEqual([pod["kind"], service["kind"]], ["Pod", "Service"])
+        self.assertIs(pod["spec"]["automountServiceAccountToken"], False)
         self.assertEqual(service["spec"]["selector"], pod["metadata"]["labels"])
         container = pod["spec"]["containers"][0]
         self.assertEqual(container["image"], "example/api")

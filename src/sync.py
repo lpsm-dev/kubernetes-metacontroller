@@ -27,6 +27,7 @@ class Controller(BaseHTTPRequestHandler):
                 },
               },
               "spec": {
+                "automountServiceAccountToken": False,
                 "restartPolicy": "OnFailure",
                 "containers": [
                   {

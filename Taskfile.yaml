@@ -32,7 +32,7 @@ tasks:
       - sh: which gitleaks
         msg: gitleaks {{.PATH_ERROR}}
     cmds:
-      - gitleaks detect --source={{.ROOT_DIR}} --verbose
+      - gitleaks git --redact --no-banner .
 
   yamllint:
     desc: Run a linter for all YAML files
@@ -41,3 +41,26 @@ tasks:
         msg: yamllint {{.PATH_ERROR}}
     cmds:
       - yamllint --config-file={{.ROOT_DIR}}/.github/config/.yamllint.yaml .
+
+  hooks:
+    desc: Install Lefthook in this checkout
+    cmds:
+      - lefthook install
+
+  staged:
+    desc: Check staged whitespace and scan staged changes for secrets
+    cmds:
+      - git diff --cached --check
+      - gitleaks git --pre-commit --staged --redact --no-banner .
+
+  test:
+    desc: Run project checks
+    cmds:
+      - python3 -B -m unittest discover -s tests -v
+
+  check:
+    desc: Verify the working tree and run project checks
+    cmds:
+      - git diff --check
+      - task: staged
+      - task: test

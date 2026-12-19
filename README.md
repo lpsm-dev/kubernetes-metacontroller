@@ -25,3 +25,14 @@ Imagine the Pod disappears while the Service survives. The webhook reports **zer
 A single Pod keeps the reconciliation loop easy to inspect. It leaves rollout strategy and replica management outside the example. For a service with availability targets, consider returning a Deployment and tracking ready replicas. Counting observed objects alone cannot tell you whether requests succeed.
 
 The [controller definition](src/controller/podservice-controller.yaml) connects the resource to the webhook. The sample Ingress is applied separately. The [Portuguese walkthrough](README.pt-BR.md) covers cluster setup and deployment.
+
+## Local development
+
+Install Python 3.9+, [Task](https://taskfile.dev/), [Lefthook](https://lefthook.dev/) and [Gitleaks](https://github.com/gitleaks/gitleaks).
+
+```sh
+task hooks
+task check
+```
+
+Simulate a missing Pod and verify the Service selector and port. See the [contribution guide](CONTRIBUTING.md) for the review process and security reporting.

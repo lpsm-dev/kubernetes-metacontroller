@@ -13,6 +13,7 @@ spec:
       labels:
         app: podservice-controller
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: podservice-controller
           image: python:3
