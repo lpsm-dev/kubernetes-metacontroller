@@ -13,7 +13,6 @@ vars:
 includes:
   addons: .github/taskfiles/addons.yaml
   kind: .github/taskfiles/kind.yaml
-  precommit: .github/taskfiles/pre-commit.yaml
 
 tasks:
   default:
