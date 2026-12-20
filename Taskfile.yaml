@@ -60,6 +60,8 @@ tasks:
   check:
     desc: Verify the working tree and run project checks
     cmds:
+      - python3 -B .github/tests/test-release-policy.py
+      - actionlint .github/workflows/_release.yaml
       - git diff --check
       - task: staged
       - task: test
