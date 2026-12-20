@@ -31,3 +31,9 @@ For a change to the webhook, see the [local development guide](CONTRIBUTING.md).
 A single Pod keeps the reconciliation loop easy to inspect. It leaves rollout strategy and replica management outside the example. For a service with availability targets, consider returning a Deployment and tracking ready replicas. Counting observed objects alone cannot tell you whether requests succeed.
 
 The [controller definition](src/controller/podservice-controller.yaml) connects the resource to the webhook. The sample Ingress is applied separately. The [Portuguese walkthrough](README.pt-BR.md) covers cluster setup and deployment.
+
+## Releases
+
+Run [Manual - Release](.github/workflows/_release.yaml) on `main`. The workflow calculates the next version from commits, creates the tag and publishes release notes with the temporary GitHub token. The review App opens a PR for the generated changelog. Wait for CI and merge it before publishing the next version.
+
+The workflow does not deploy to a cluster. To check the policy without publishing, run `task check` with Python 3 and actionlint installed.
