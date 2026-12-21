@@ -6,7 +6,7 @@ O [exemplo de PodService](src/application/podservice.yaml) define a entrada do [
 python3 -B -m unittest discover -s tests -v
 ```
 
-O caso `test_missing_pod` deve terminar com `OK`. Para executar `task check`, instale Task, Python 3, actionlint e Gitleaks. Para usar os [hooks locais](.lefthook/README.md), instale também Lefthook e yamllint. Preserve os hooks pessoais antes de executar `task hooks` uma vez por clone. Use `task staged` para verificar as alterações preparadas para commit e `task check` antes do push.
+O caso `test_missing_pod` deve terminar com `OK`. Para executar `task check`, instale Task, Python 3, actionlint, Gitleaks e yamllint. O comando verifica a sintaxe e as chaves duplicadas nos arquivos YAML de `manifests/`. Para usar os [hooks locais](.lefthook/README.md), instale também Lefthook. Preserve os hooks pessoais antes de executar `task hooks` uma vez por clone. Use `task staged` para verificar as alterações preparadas para commit e `task check` antes do push.
 
 ## Como demonstrar uma mudança
 
