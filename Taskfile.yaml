@@ -62,6 +62,7 @@ tasks:
   check:
     desc: Verify the working tree and run project checks
     cmds:
+      - "yamllint -d '{rules: {key-duplicates: enable}}' manifests"
       - python3 -I .github/tests/test-commit-checks.py
       - python3 -B .github/tests/test-release-policy.py
       - actionlint .github/workflows/_release.yaml
