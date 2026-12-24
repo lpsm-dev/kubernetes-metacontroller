@@ -50,7 +50,7 @@ The [controller definition](src/controller/podservice-controller.yaml) connects 
 
 Run [Manual - Release](.github/workflows/_release.yaml) on `main`. The workflow calculates the next version from commits, creates the tag and publishes release notes with the temporary GitHub token. The review App opens a PR for the generated changelog. Wait for CI and merge it before publishing the next version.
 
-The workflow does not deploy to a cluster. To check the policy without publishing, run `task check` with Python 3 and actionlint installed.
+The workflow does not deploy to a cluster. To check the policy without publishing, run `task check` with Task, Python 3, actionlint, Gitleaks and yamllint installed.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
