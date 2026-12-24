@@ -7,14 +7,14 @@
 
 A developer supplies an image and a port in a [PodService](src/application/podservice.yaml). The platform supplies the wiring. A Python webhook tells Metacontroller which Pod and ClusterIP Service to maintain and how to connect them.
 
+[CI](https://github.com/lpsm-dev/kubernetes-metacontroller/actions/workflows/_task-check.yaml)
+
 <!-- START_TABLE_OF_CONTENTS -->
 
 [1. Trace a reconciliation locally](#1-trace-a-reconciliation-locally)<br>
 [2. Verify the next sync](#2-verify-the-next-sync)<br>
 [3. Where this abstraction stops](#3-where-this-abstraction-stops)<br>
 [4. Releases](#4-releases)<br>
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- END_TABLE_OF_CONTENTS -->
 
